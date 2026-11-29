@@ -6,10 +6,11 @@ from cube_rules import *
 number_of_moves = len(move_list)
 
 n_options = number_of_moves + 1  #+1 for no more moves
+def compare(t,j,k):
+    return 1 + (k + 1) * 144 + (t - 1) * n_options + j
 
 def encode(k, state):
     cnf_clauses = []
-
     pass
 
 def to_dimacs(no_vars, cnf_clauses):
@@ -21,12 +22,10 @@ def to_dimacs(no_vars, cnf_clauses):
 
 def decode(k, true_variables):
     moves = []
-    for i in range(k):
-        for j in range(n_options):
-            if (i * n_options+i) in true_variables:
-                if j < number_of_moves:
-                    moves.append(move_list[j])
-                break
+    for i in range(1, k+1):
+        for j in range(number_of_moves):
+            if compare(i, j, k) in true_variables:
+                moves.append(move_list[j])
     return moves
     
 
