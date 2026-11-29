@@ -9,6 +9,7 @@ n_options = number_of_moves + 1  #+1 for no more moves
 
 def encode(k, state):
     cnf_clauses = []
+
     pass
 
 def to_dimacs(no_vars, cnf_clauses):
@@ -19,7 +20,15 @@ def to_dimacs(no_vars, cnf_clauses):
 
 
 def decode(k, true_variables):
-    pass
+    moves = []
+    for i in range(k):
+        for j in range(n_options):
+            if (i * n_options+i) in true_variables:
+                if j < number_of_moves:
+                    moves.append(move_list[j])
+                break
+    return moves
+    
 
 
 
