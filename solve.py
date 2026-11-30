@@ -43,7 +43,31 @@ def find_glucose():
     return "glucose"
 
 
+#build formula to formula.cnf
+#run glucose on the formula
+#if unsat return none, if sat -> read back the true variables, decode them into cube moves
+#check the moves solve the cube, and return the moves
 
-def solve_sat(k, state,print_cnf=False,stats=False ):
-    vars, cnf_clauses = encode
+def solve_sat(k, state,glucose,print_cnf=False,stats=False ):
+    vars, cnf_clauses = encode(k,state)
+
+    dimacs = to_dimacs(vars,cnf_clauses)
+
+    if print_cnf:
+        print(dimacs)
+    cnf_file = "formula.cnf"
+    with open("w", cnf_file) as file:
+        file.write(dimacs)
+
+    start = time.time()
+    result = subprocess.run([glucose, "-model", f"-verb={1 if stats else 0}", cnf_file],capture_output=True, text=True)
+
+    seconds = time.time() - start
+    if stats:
+        print(f"glucose runtime:{seconds} for {vars} variables, and {len(cnf_clauses)} clauses")
+        for line in result.stdout.splitlines():
+            if line.startswith("c"):
+                print(line)
+
+    
 
