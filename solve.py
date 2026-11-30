@@ -81,5 +81,9 @@ def solve_sat(k, state,glucose,print_cnf=False,stats=False ):
                 if number >0:
                     true_vars.add(int(number))
 
-    
+    moves = decode(k, true_vars)
 
+    if apply_list_of_moves(state,moves) != solved:
+        sys.exit("the decoded moves dont solve the cube")
+        
+    return moves
