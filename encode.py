@@ -19,7 +19,8 @@ def x(t,p,c):
 
 def encode(k, state):
     cnf_clauses = []
-
+    #for every sticker and colour, determining if this sticker has this colour or not
+    
     for t,s in (0,state), (k,solved):
         for p in range(24):
             for c in range(6):
