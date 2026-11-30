@@ -19,19 +19,19 @@ def x(t,p,c):
 
 def encode(k, state):
     cnf_clauses = []
+
     #for every sticker and colour, determining if this sticker has this colour or not
-    
     for t,s in (0,state), (k,solved):
         for p in range(24):
             for c in range(6):
                 if s[p] == faces[c]:
-                    cnf_clauses.append(x(t,p,c))
+                    cnf_clauses.append([x(t,p,c)])
                 else:
-                    cnf_clauses.append(-x(t,p,c))
+                    cnf_clauses.append([-x(t,p,c)])
 
     for t in range(1,k+1):
         #exactly one move option per step
-        cnf_clauses.append(m(t,j,k) for j in range(n_options))
+        cnf_clauses.append([m(t,j,k) for j in range(n_options)])
         for j1 in range(n_options):
             for j2 in range(1+j1, n_options):
                 cnf_clauses.append([-m(t,j1,k),-m(t,j2,k)])
