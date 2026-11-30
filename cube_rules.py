@@ -29,7 +29,7 @@ moves={}
 for colour, q in quarter_turns.items():
     moves[colour] = q
     moves[colour+"'"] = [q.index(i) for i in range(24)]
-    moves[colour+"2"] = [q[q.index(i)] for i in range(24)]
+    moves[colour+"2"] = [q[q[i]] for i in range(24)]
 move_list = list(moves)
 
 
