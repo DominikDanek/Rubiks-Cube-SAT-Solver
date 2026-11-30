@@ -30,7 +30,47 @@ anticlockwise quarter turn and $X2$ a half turn. Each move $j$ is a permutation 
 Applying $j$ to $s$ gives $s'(p) = s(\pi_j(p))$.
 
 ----------------------------------------------------
+***parameter*** a start state $k \ge 0$.
 
+***question:*** is there a sequence of $\ell \le k$ moves $j_1, \dots, j_\ell \in M$ that turns $s_0$
+into $s^*$? basically is there a sequence of moves of length k that solve the scambeled cube state. If yes,output it.
+
+----------------------------------------------------
+
+## Encoding
+We add a dummy move "none" ($\pi_{none}$ = identity), so that exactly $k$ steps are always used,
+but solutions with fewer real moves are still possible. $M' = M \cup \{none\}$ has 10 options.
+ 
+**Variables**
+1) $x(t, p, c)$: after $t$ moves, position $p$ has colour $c$, for $t = 0..k$. There are $144(k+1)$ of these.
+2) $m(t, j)$: the $t$-th move is $j \in M'$, for $t = 1..k$. There are $10k$ of these.
+
+**constraints**
+1. Start state: $x(0, p, c)$ if $s_0(p) = c$, otherwise $\neg x(0, p, c)$, for each $p, c$.
+2. Goal state: $x(k, p, c)$ if $s^*(p) = c$, otherwise $\neg x(k, p, c)$, for each $p, c$.
+3. Exactly one move per step, for each $t$:
+   - at least one: $\bigvee_{j \in M'} m(t, j)$
+   - at most one, as pairwise clauses: $\neg m(t, i) \lor \neg m(t, j)$ for all $i < j$
+4. The chosen move determines the next state:
+   $m(t, j) \Rightarrow \big(x(t, p, c) \Leftrightarrow x(t-1, \pi_j(p), c)\big)$ for each $t, j, p, c$.
+   In CNF this is two clauses:
+   - $\neg m(t,j) \lor \neg x(t-1, \pi_j(p), c) \lor x(t, p, c)$
+   - $\neg m(t,j) \lor x(t-1, \pi_j(p), c) \lor \neg x(t, p, c)$
+
+**basic usage:
+```
+python3 solve.py [--solver SOLVER] [--print-cnf] [--stats] [--experiments] [instance]
+```
+the instance can be one of:
+- easy.in
+- medium.in
+- hard.in
+- unsatisfiable.in
+
+
+## Experiments
+`python3 solve.py --experiments` solves the `hard.in` cube with $k = 1, \dots, 14$ and measures
+the time of each run. For $k \le 10$ the answer is UNSAT, and for $k \ge 11$ it is SAT.
 
 
 
