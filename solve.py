@@ -100,11 +100,11 @@ def experiments(glucose):
 
 def main():
     parser = argparse.ArgumentParser(description="is a 2x2 rubiks cube state k solvable")
-    parser.add_argument("instance")
+    parser.add_argument("instance", nargs="?")
     parser.add_argument("--solver", default=find_glucose())
-    parser.add_argument("--print-cnf")
-    parser.add_argument("--stats")
-    parser.add_argument("--experiments")
+    parser.add_argument("--print-cnf", action="store_true")
+    parser.add_argument("--stats", action="store_true")
+    parser.add_argument("--experiments", action="store_true")
 
     args = parser.parse_args()
 
@@ -126,7 +126,7 @@ def main():
     elif not moves:
         print("cube already solved")
     else:
-        print(f"solution in {len(moves)} moves:{''.join(moves)}")
+        print(f"solution in {len(moves)} moves:{' '.join(moves)}")
 
 if __name__ == "__main__":
     main()
