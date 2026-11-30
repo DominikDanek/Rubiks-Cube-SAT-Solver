@@ -85,5 +85,28 @@ def solve_sat(k, state,glucose,print_cnf=False,stats=False ):
 
     if apply_list_of_moves(state,moves) != solved:
         sys.exit("the decoded moves dont solve the cube")
-        
+
     return moves
+
+#testing out different k values or hard.in
+def experiments(glucose):
+    print("instance/hard.in with differnt value of k")
+    print(" k | result | time (s)")
+    _,state = read_instance("instances/hard.in")
+    for k in range(1,15):
+        start = time.time()
+        moves = solve_sat(k, state, glucose)
+        print(f"{k} | {"UNSAT" if moves is None else "SAT"} | {start}")
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="is a 2x2 rubiks cube state k solvable")
+    parser.add_argument("instance")
+    parser.add_argument("--solver", default=find_glucose())
+    parser.add_argument("--print-cnf")
+    parser.add_argument("--stats")
+    parser.add_argument("--experiments")
+
+    args = parser.parse_args()
+
+    if args.experiments:
+        experiments(args.solver)
