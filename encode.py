@@ -42,18 +42,19 @@ def encode(k, state):
             table = iden if j == number_of_moves else moves[move_list[j]]
             for p in range(24):
                 for c in range(6):
-                    cnf_clauses.append([m(t,j,k),-x(t-1,table[p],c),x(t,p,c)])
-                    cnf_clauses.append([m(t,j,k),x(t-1,table[p],c),-x(t,p,c)])
+                    cnf_clauses.append([-m(t,j,k),-x(t-1,table[p],c),x(t,p,c)])
+                    cnf_clauses.append([-m(t,j,k),x(t-1,table[p],c),-x(t,p,c)])
         n_vars = (k+1) * 144 + k * n_options
         return n_vars, cnf_clauses
 
+#make cnf clauses in glucose readable format (dimacs)
 def to_dimacs(n_vars, cnf_clauses):
     dimacs = f"p cnf {n_vars} {len(cnf_clauses)}\n"
     for clause in cnf_clauses:
         dimacs+=" ".join(str(literal) for literal in clause) + " 0\n"
     return dimacs
 
-
+#decode glucose output into human readable cube moves
 def decode(k, true_variables):
     moves = []
     for i in range(1, k+1):

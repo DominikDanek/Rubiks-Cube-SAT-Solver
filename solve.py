@@ -71,14 +71,14 @@ def solve_sat(k, state,glucose,print_cnf=False,stats=False ):
 
     if "s UNSATISFIABLE" in result.stdout:
         return None
-    if "s SATISFIABLE" in result.stdout:
+    if "s SATISFIABLE" not in result.stdout:
         sys.exit("bad output from glucose" + result.stdout+ result.stderr)
 
     true_vars = set()
     for line in result.stdout.splitlines():
         if line.startswith("v"):
             for number in line.split()[1:]:
-                if number >0:
+                if int(number) >0:
                     true_vars.add(int(number))
 
     moves = decode(k, true_vars)
@@ -96,9 +96,9 @@ def experiments(glucose):
     for k in range(1,15):
         start = time.time()
         moves = solve_sat(k, state, glucose)
-        print(f"{k} | {"UNSAT" if moves is None else "SAT"} | {start}")
+        print(f"{k} | {"UNSAT" if moves is None else "SAT"} | {time.time()-start:.2f}")
 
-if __name__ == "__main__":
+def main():
     parser = argparse.ArgumentParser(description="is a 2x2 rubiks cube state k solvable")
     parser.add_argument("instance")
     parser.add_argument("--solver", default=find_glucose())
@@ -110,9 +110,11 @@ if __name__ == "__main__":
 
     if args.experiments:
         experiments(args.solver)
+        return
 
     if not args.instance:
         parser.error("either add an instance or --experiments")
+        return
 
     k, state = read_instance(args.instance)
     print(f"scrambeled cube: \n {cool_output(state)} \n")
@@ -125,3 +127,6 @@ if __name__ == "__main__":
         print("cube already solved")
     else:
         print(f"solution in {len(moves)} moves:{''.join(moves)}")
+
+if __name__ == "__main__":
+    main()
