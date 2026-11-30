@@ -69,5 +69,17 @@ def solve_sat(k, state,glucose,print_cnf=False,stats=False ):
             if line.startswith("c"):
                 print(line)
 
+    if "s UNSATISFIABLE" in result.stdout:
+        return None
+    if "s SATISFIABLE" in result.stdout:
+        sys.exit("bad output from glucose" + result.stdout+ result.stderr)
+
+    true_vars = set()
+    for line in result.stdout.splitlines():
+        if line.startswith("v"):
+            for number in line.split()[1:]:
+                if number >0:
+                    true_vars.add(int(number))
+
     
 
