@@ -110,3 +110,18 @@ if __name__ == "__main__":
 
     if args.experiments:
         experiments(args.solver)
+
+    if not args.instance:
+        parser.error("either add an instance or --experiments")
+
+    k, state = read_instance(args.instance)
+    print(f"scrambeled cube: \n {cool_output(state)} \n")
+
+    moves = solve_sat(k,state,args.solver, args.print_cnf, args.stats)
+
+    if moves is None:
+        print("no solution with k moves")
+    elif not moves:
+        print("cube already solved")
+    else:
+        print(f"solution in {len(moves)} moves:{''.join(moves)}")
