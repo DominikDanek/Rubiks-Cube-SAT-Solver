@@ -33,14 +33,17 @@ def encode(k, state):
         cnf_clauses.append(m(t,j,k) for j in range(n_options))
         for j1 in range(n_options):
             for j2 in range(1+j1, n_options):
-                cnf_clauses.append([m(),m()])
+                cnf_clauses.append([-m(t,j1,k),-m(t,j2,k)])
 
-        for j in range():
+        #chosen move decides next state
+        #for every move j, sticker p, and colour p
+        for j in range(n_options):
+            table = iden if j == number_of_moves else moves[move_list[j]]
             for p in range(24):
                 for c in range(6):
-                    cnf_clauses.append([m(),-x(),x()])
-                    cnf_clauses.append([m(),x(),-x()])
-        n_vars = (k + 1) * 144 + k * n_options
+                    cnf_clauses.append([m(t,j,k),-x(t-1,table[p],c),x(t,p,c)])
+                    cnf_clauses.append([m(t,j,k),x(t-1,table[p],c),-x(t,p,c)])
+        n_vars = (k+1) * 144 + k * n_options
         return n_vars, cnf_clauses
 
 def to_dimacs(n_vars, cnf_clauses):
