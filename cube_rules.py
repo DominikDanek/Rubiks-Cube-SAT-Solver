@@ -44,12 +44,12 @@ def apply_list_of_moves(state, moves):
 
 def cool_output(state):
     return f"""
-               | {state[0]} {state[1]}|
-               | {state[2]} {state[3]}|
-        {state[16]} {state[17]}  {state[8]} {state[9]}  {state[4]} {state[5]}  {state[20]} {state[21]}
-        {state[18]} {state[19]}  {state[10]} {state[11]}  {state[6]} {state[7]}  {state[22]} {state[23]}
-               | {state[12]} {state[13]}|
-               | {state[14]} {state[15]}|
+            | {state[0]} {state[1]}|
+            | {state[2]} {state[3]}|
+       |{state[16]} {state[17]} | {state[8]} {state[9]}| {state[4]} {state[5]} | {state[20]} {state[21]}|
+       |{state[18]} {state[19]} | {state[10]} {state[11]}| {state[6]} {state[7]} | {state[22]} {state[23]}|
+            | {state[12]} {state[13]}|
+            | {state[14]} {state[15]}|
     """
     
 

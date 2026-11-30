@@ -14,7 +14,7 @@ def read_instance(instance_path):
         line = line.strip()
         if line:
             lines.append(line)
-    k = lines[0]
+    k = int(lines[0])
     cube = lines[1] if len(lines[1]) > 1 else ""
 
     if len(cube) == 24 and all(sticker in faces for sticker in cube):
