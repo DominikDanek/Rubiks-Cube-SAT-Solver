@@ -5,6 +5,7 @@ import time
 import argparse
 import subprocess
 import sys
+import os
 #read the instances:
 #figure out if its scramble moves or a cube state after the value of k moves
 def read_instance(instance_path):
@@ -31,11 +32,18 @@ def read_instance(instance_path):
         if state[c] != solved[c]:
             sys.exit("faulty corner placement")
     return k,state
+
 #find the glucose solver in the folder
 def find_glucose():
-    pass
+    current_repo = os.path.dirname(os.path.abspath(__file__))
+    for name in ("glucose-simp", "glucose"):
+        path = os.path.join(current_repo, "..","glucose", "build", name)
+        if os.path.isfile(path):
+            return path
+    return "glucose"
 
 
-def solve_sat(k, state, ):
-    pass
+
+def solve_sat(k, state,print_cnf=False,stats=False ):
+    vars, cnf_clauses = encode
 

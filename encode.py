@@ -11,12 +11,16 @@ n_options = number_of_moves + 1  #+1 for no more moves
 def m(t,j,k):
     return 1 + (k + 1) * 144 + (t - 1) * n_options + j
 
+#at time t does sticker t have colour c
+def x(t,p,c):
+    return 1 + t * 144 + p * 6 + c
+
 def encode(k, state):
     cnf_clauses = []
     pass
 
-def to_dimacs(no_vars, cnf_clauses):
-    dimacs = f"p cnf {no_vars} {len(cnf_clauses)}\n"
+def to_dimacs(n_vars, cnf_clauses):
+    dimacs = f"p cnf {n_vars} {len(cnf_clauses)}\n"
     for clause in cnf_clauses:
         dimacs+=" ".join(str(literal) for literal in clause) + " 0\n"
     return dimacs
@@ -26,7 +30,7 @@ def decode(k, true_variables):
     moves = []
     for i in range(1, k+1):
         for j in range(number_of_moves):
-            if compare(i, j, k) in true_variables:
+            if m(i, j, k) in true_variables:
                 moves.append(move_list[j])
     return moves
     
