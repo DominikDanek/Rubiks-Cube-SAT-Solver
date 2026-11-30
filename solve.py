@@ -11,6 +11,7 @@ import os
 def read_instance(instance_path):
     lines = []
     for line in open(instance_path):
+        line = line.strip()
         if line:
             lines.append(line)
     k = lines[0]
@@ -56,7 +57,7 @@ def solve_sat(k, state,glucose,print_cnf=False,stats=False ):
     if print_cnf:
         print(dimacs)
     cnf_file = "formula.cnf"
-    with open("w", cnf_file) as file:
+    with open(cnf_file, "w") as file:
         file.write(dimacs)
 
     start = time.time()

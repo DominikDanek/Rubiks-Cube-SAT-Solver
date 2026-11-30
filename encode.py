@@ -45,7 +45,8 @@ def encode(k, state):
                     cnf_clauses.append([-m(t,j,k),-x(t-1,table[p],c),x(t,p,c)])
                     cnf_clauses.append([-m(t,j,k),x(t-1,table[p],c),-x(t,p,c)])
         n_vars = (k+1) * 144 + k * n_options
-        return n_vars, cnf_clauses
+        
+    return n_vars, cnf_clauses
 
 #make cnf clauses in glucose readable format (dimacs)
 def to_dimacs(n_vars, cnf_clauses):
